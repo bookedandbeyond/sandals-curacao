@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resort Dining Guide | Sandals Royal Curaçao</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --warm-slate:  #2E2030;
+      --slate-mid:   #3a2840;
+      --cherry:      #CC3860;
+      --cherry-light:#e84d74;
+      --dusty-rose:  #F4E2EC;
+      --dusty-mid:   #e8c8d8;
+      --blush:       #FCF8FA;
+      --blush-mid:   #f5edf2;
+      --white:       #ffffff;
+      --font:        'Raleway', sans-serif;
+      --font-body:   'Outfit', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--blush); color: var(--warm-slate); min-height: 100vh; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--dusty-rose); }
+    ::-webkit-scrollbar-thumb { background: var(--cherry); border-radius: 3px; }
+
+    /* Brand Bar */
+    .brand-bar { background: var(--warm-slate); padding: 0 28px; display: flex; align-items: center; justify-content: space-between; height: 54px; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--cherry); }
+    .brand-logo { display: flex; align-items: center; gap: 0; text-decoration: none; }
+    .brand-amp { font-family: var(--font); font-weight: 800; font-size: 28px; color: var(--cherry); line-height: 1; margin-right: 14px; }
+    .brand-divider { width: 1px; height: 26px; background: rgba(244,226,236,0.2); margin-right: 14px; display: inline-block; }
+    .brand-wordmark { display: flex; flex-direction: column; }
+    .brand-booked { font-family: var(--font); font-weight: 700; font-size: 12px; letter-spacing: 0.44em; color: var(--dusty-rose); line-height: 1; }
+    .brand-rule { height: 1px; background: var(--cherry); margin: 2px 0; }
+    .brand-beyond { font-family: var(--font); font-weight: 300; font-size: 12px; letter-spacing: 0.44em; color: var(--dusty-rose); line-height: 1; }
+    .brand-tagline { font-family: var(--font-body); font-weight: 300; font-size: 10px; letter-spacing: 0.22em; color: rgba(244,226,236,0.35); text-transform: uppercase; }
+
+    /* Hero */
+    .hero { background: linear-gradient(135deg, #2E2030 0%, #3a2840 60%, #2E2030 100%); border-bottom: 2px solid var(--cherry); padding: 48px 32px 40px; position: relative; overflow: hidden; }
+    .hero::before { content: '&'; font-family: var(--font); font-weight: 800; font-size: 380px; color: rgba(204,56,96,0.06); position: absolute; right: -30px; top: -50px; line-height: 1; pointer-events: none; }
+    .hero-inner { max-width: 900px; margin: 0 auto; position: relative; }
+    .hero-eyebrow { font-family: var(--font-body); font-size: 10px; letter-spacing: 0.3em; color: rgba(204,56,96,0.85); text-transform: uppercase; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+    .hero-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--cherry); display: inline-block; }
+    .hero h1 { font-family: var(--font); font-weight: 800; font-size: clamp(26px, 4.5vw, 48px); color: var(--blush); letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 6px; }
+    .hero h1 em { font-style: normal; color: var(--cherry); }
+    .hero-resort { font-family: var(--font); font-weight: 300; font-size: clamp(14px, 2vw, 18px); color: rgba(244,226,236,0.5); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 24px; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 2px; font-family: var(--font-body); font-size: 11px; font-weight: 500; letter-spacing: 0.04em; }
+    .badge-app { background: rgba(204,56,96,0.15); border: 1px solid rgba(204,56,96,0.4); color: var(--cherry-light); }
+    .badge-hours { background: rgba(244,226,236,0.08); border: 1px solid rgba(244,226,236,0.2); color: rgba(244,226,236,0.6); }
+    .badge-diet { background: rgba(244,226,236,0.08); border: 1px solid rgba(244,226,236,0.2); color: rgba(244,226,236,0.6); }
+
+    /* Filter bar */
+    .filter-bar { background: var(--white); border-bottom: 1px solid var(--dusty-mid); padding: 0 20px; display: flex; align-items: center; gap: 0; overflow-x: auto; scrollbar-width: none; position: sticky; top: 54px; z-index: 90; }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .filter-btn { font-family: var(--font-body); font-size: 12px; font-weight: 500; color: var(--slate-mid); padding: 14px 18px; cursor: pointer; border: none; background: none; border-bottom: 2px solid transparent; white-space: nowrap; letter-spacing: 0.04em; transition: all 0.15s; }
+    .filter-btn:hover { color: var(--cherry); }
+    .filter-btn.active { color: var(--cherry); border-bottom-color: var(--cherry); font-weight: 700; }
+
+    /* Main */
+    .main { max-width: 900px; margin: 0 auto; padding: 28px 20px 56px; }
+
+    /* Restaurant cards */
+    .restaurant-grid { display: grid; gap: 16px; }
+
+    .restaurant-card { background: var(--white); border: 1px solid var(--dusty-mid); border-radius: 3px; overflow: hidden; box-shadow: 0 2px 16px rgba(46,32,48,0.06); transition: box-shadow 0.2s; }
+    .restaurant-card:hover { box-shadow: 0 4px 24px rgba(46,32,48,0.12); }
+    .restaurant-card.hidden { display: none; }
+
+    .card-top { display: flex; align-items: stretch; }
+    .card-accent { width: 4px; flex-shrink: 0; }
+    .accent-evening { background: var(--cherry); }
+    .accent-casual { background: var(--dusty-mid); }
+
+    .card-body { flex: 1; padding: 18px 22px; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start; }
+
+    .card-left {}
+    .restaurant-name { font-family: var(--font); font-weight: 700; font-size: 16px; color: var(--warm-slate); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 3px; }
+    .restaurant-tagline { font-family: var(--font-body); font-size: 12px; color: var(--cherry); font-weight: 400; font-style: italic; margin-bottom: 10px; }
+    .cuisine-tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-body); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--slate-mid); }
+
+    .card-right { text-align: right; }
+
+    /* Hours block */
+    .hours-block { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--dusty-mid); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .hours-item { }
+    .hours-service { font-family: var(--font); font-size: 9px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cherry); margin-bottom: 3px; }
+    .hours-time { font-family: var(--font-body); font-size: 12px; color: var(--warm-slate); font-weight: 500; line-height: 1.3; }
+
+    /* Single hours (no service label) */
+    .hours-single { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--dusty-mid); display: flex; align-items: center; gap: 8px; }
+    .hours-single .hours-time { font-family: var(--font-body); font-size: 13px; color: var(--warm-slate); font-weight: 500; }
+
+    /* Badges */
+    .badge-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 2px; font-family: var(--font-body); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; white-space: nowrap; }
+    .badge-res-req { background: rgba(204,56,96,0.1); border: 1px solid rgba(204,56,96,0.4); color: var(--cherry); }
+    .badge-no-res { background: rgba(46,32,48,0.05); border: 1px solid var(--dusty-mid); color: var(--slate-mid); }
+    .badge-dress-evening { background: var(--warm-slate); color: var(--dusty-rose); border: 1px solid var(--slate-mid); }
+    .badge-dress-casual { background: var(--blush-mid); color: var(--slate-mid); border: 1px solid var(--dusty-mid); }
+
+    /* Section heading */
+    .section-heading { font-family: var(--font); font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--cherry); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+    .section-heading::after { content: ''; flex: 1; height: 1px; background: var(--dusty-mid); }
+
+    /* Dress code card */
+    .dress-card { background: var(--white); border: 1px solid var(--dusty-mid); border-radius: 3px; overflow: hidden; margin-top: 28px; }
+    .dress-header { background: linear-gradient(135deg, #2E2030 0%, #3a2840 100%); border-bottom: 2px solid var(--cherry); padding: 18px 24px; }
+    .dress-header h3 { font-family: var(--font); font-size: 13px; font-weight: 700; color: var(--blush); letter-spacing: 0.1em; text-transform: uppercase; }
+    .dress-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--dusty-mid); }
+    .dress-item { background: var(--blush); padding: 18px 22px; }
+    .dress-label { font-family: var(--font); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+    .dress-label.evening { color: var(--cherry); }
+    .dress-label.casual { color: var(--slate-mid); }
+    .dress-desc { font-family: var(--font-body); font-size: 12px; color: var(--slate-mid); line-height: 1.65; font-weight: 300; }
+
+    /* Info card */
+    .info-card { background: var(--white); border: 1px solid var(--dusty-mid); border-radius: 3px; margin-top: 16px; overflow: hidden; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--dusty-mid); }
+    .info-item { background: var(--blush); padding: 16px 20px; display: flex; gap: 12px; align-items: flex-start; }
+    .info-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+    .info-title { font-family: var(--font); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cherry); margin-bottom: 4px; }
+    .info-desc { font-family: var(--font-body); font-size: 12px; color: var(--slate-mid); line-height: 1.55; font-weight: 300; }
+
+    /* Footer */
+    .footer { background: var(--warm-slate); border-top: 2px solid var(--cherry); padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-amp { font-family: var(--font); font-weight: 800; font-size: 22px; color: var(--cherry); }
+    .footer-name { font-family: var(--font); font-size: 10px; font-weight: 700; letter-spacing: 0.38em; color: var(--dusty-rose); text-transform: uppercase; }
+    .footer-rule { height: 1px; background: var(--cherry); margin: 2px 0; }
+    .footer-note { font-family: var(--font-body); font-size: 10px; letter-spacing: 0.15em; color: rgba(244,226,236,0.3); text-transform: uppercase; font-weight: 300; }
+
+    @media (max-width: 600px) {
+      .card-body { grid-template-columns: 1fr; }
+      .badge-row { justify-content: flex-start; }
+      .hours-block { grid-template-columns: 1fr 1fr; }
+      .dress-grid { grid-template-columns: 1fr; }
+      .brand-tagline { display: none; }
+      .hero { padding: 36px 20px 30px; }
+      .brand-bar { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Brand Bar -->
+<nav class="brand-bar">
+  <a class="brand-logo" href="#">
+    <span class="brand-amp">&</span>
+    <span class="brand-divider"></span>
+    <span class="brand-wordmark">
+      <span class="brand-booked">BOOKED</span>
+      <span class="brand-rule"></span>
+      <span class="brand-beyond">BEYOND</span>
+    </span>
+  </a>
+  <span class="brand-tagline">TOOLS &middot; WORKFLOWS &middot; TRAINING</span>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Resort Dining Guide</p>
+    <h1>Sandals Royal <em>Curaçao</em></h1>
+    <p class="hero-resort">11 Restaurants &nbsp;&middot;&nbsp; World-Class Cuisine</p>
+    <div class="hero-badges">
+      <span class="hero-badge badge-app">📱 Reservations open 2 weeks prior in the Sandals app</span>
+      <span class="hero-badge badge-hours">🕐 Hours subject to change — check Sandals app</span>
+      <span class="hero-badge badge-diet">🌿 Dietary restrictions? Tell your server</span>
+    </div>
+  </div>
+</header>
+
+<!-- Filter Bar -->
+<div class="filter-bar" id="filterBar">
+  <button class="filter-btn active" onclick="filterCards('all', this)">All Restaurants</button>
+  <button class="filter-btn" onclick="filterCards('evening', this)">Resort Evening</button>
+  <button class="filter-btn" onclick="filterCards('casual', this)">Resort Casual</button>
+  <button class="filter-btn" onclick="filterCards('reservation', this)">Reservation Required</button>
+  <button class="filter-btn" onclick="filterCards('breakfast', this)">Breakfast</button>
+  <button class="filter-btn" onclick="filterCards('dinner', this)">Dinner</button>
+</div>
+
+<!-- Main -->
+<main class="main">
+  <div class="section-heading">Dining Venues</div>
+
+  <div class="restaurant-grid" id="restaurantGrid">
+
+    <!-- AOLOS -->
+    <div class="restaurant-card" data-tags="dinner evening breakfast">
+      <div class="card-top">
+        <div class="card-accent accent-evening"></div>
+        <div class="card-body">
+          <div class="card-left">
+            <div class="restaurant-name">Aolos</div>
+            <div class="restaurant-tagline">Open air dining with a view</div>
+            <div class="cuisine-tag">🌊 Breakfast &amp; Mediterranean</div>
+            <div class="hours-block">
+              <div class="hours-item">
+                <div class="hours-service">Breakfast</div>
+                <div class="hours-time">8:00 AM – 11:00 AM</div>
+              </div>
+              <div class="hours-item">
+                <div class="hours-service">Dinner</div>
+                <div class="hours-time">5:30 PM – 9:30 PM</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-right">
+            <div class="badge-row">
+              <span class="badge badge-no-res">No Reservation</span>
+              <span class="badge badge-dress-evening">Resort Evening</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUTCH'S CHOP HOUSE -->
+    <div class="restaurant-card" data-tags="breakfast dinner evening casual reservation">
+      <div class="card-top">
+        <div class="card-accent accent-evening"></div>
+        <div class="card-body">
+          <div class="card-left">
+            <div class="restaurant-name">Butch's Chop House</div>
+            <div class="restaurant-tagline">An elevated dining experience</div>
+            <div class="cuisine-tag">🥩 Brunch &amp; Steakhouse</div>
+            <div class="hours-block">
+              <div class="hours-item">
+                <div class="hours-service">Brunch</div>
+                <div class="hours-time">8:00 AM – 11:00 AM</div>
+              </div>
+              <div class="hours-item">
+                <div class="hours-service">Dinner</div>
+                <div class="hours-time">5:30 PM – 9:30 PM</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-right">
+            <div class="badge-row">
+              <span class="badge badge-no-res">Brunch: No Res.</span>
+              <span class="badge badge-dress-casual">Resort Casual</span>
+              <span class="badge badge-res-req">Dinner: Res. Required</span>
+              <span class="badge badge-dress-evening">Resort Evening</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GATSU GATSU -->
+    <div class="restaurant-card" data-tags="dinner casual">
+      <div class="card-top">
+        <div class="card-accent accent-casual"></div>
+        <div class="card-body">
+          <div class="card-left">
+            <div class="restaurant-name">Gatsu Gatsu</div>
+            <div class="restaurant-tagline">Japanese sushi</div>
+            <div class="cuisine-tag">🍣 Sushi</div>
+            <div class="hours-single">
+              <div class="hours-time">5:30 PM – 9:30 PM</div>
+            </div>
+          </div>
+          <div class="card-right">
+            <div class="badge-row">
+              <span class="badge badge-no-res">No Reservation</span>
+              <span class="badge badge-dress-casual">Resort Casual</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KAANAL -->
+    <div class="restaurant-card" data-tags="casual breakfast">
+      <div class="card-top">
+        <div class="card-accent accent-casual"></div>
+        <div class="card-body">
+          <div class="card-left">
+            <div class="restaurant-name">Kaanal</div>
+            <div class="restaurant-tagline">Dessert, cheese &amp; wine</div>
+            <div class="cuisine-tag">🍷 Dessert</div>
+            <div class="hours-single">
+              <div class="hours-time">6:30 AM – 10:30 PM</div>
+            </div>
+          </div>
+          <div class="card-right">
+            <div class="badge-row">
+              <span class="badge badge-no-res">No Reservation</span>
+              <span class="badge badge-dress-casual">Resort Casual</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KISHI -->
+    <div class="restaurant-card" data-tags="casual">
+      <div class="card-top">
+        <div class="card-accent accent-casual"></div>
+        <div class="card-body">
+          <div class="card-left">
+            <div class="restaurant-name">Kishi</div>
+            <div class="restaurant-tagline">Bao, bowls &amp; curries</div>
+            <div class="cuisine-tag">🥢 Asian Fusion</div>
+            <div class="hours-single">
+              <div class="hours-time">11:00 AM – 7:00 PM</div>
+            </div>
+          </div>
+          <div class="card-right">
+            <div class="badge-row">
+              <span class="badge badge-no-res">No Reservation</span>
+              <span class="badge badge-dress-casual">Resort Casual</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LA PALMA -->
+    <div class="restaurant-card" data-tags="casual">
+      <div class="card-top">
+        <div class="card-accent accent-casual"></div>
+        <div class="card-body">
+          <div class="card-left">
+            <div class="restaurant-name">La Palma</div>
+            <div class="restaurant-tagline">Small bites</div>
+            <div class="cuisine-tag">🫒 Spanish Tapas</div>
+            <div class="hours-single">
+              <div class="hours-time">11:00 AM – 7:00 PM</div>
+            </div>
+          </div>
+          <div class="card-right">
+            <div class="badge-row">
+              <span class="badge badge-no-res">No Reservation</span>
+              <span class="badge badge-dress-casual">Resort Casual</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIETRA -->
+    <div class="restaurant-card" data-tags="casual breakfast dinner">
+      <div class="card-top">
+        <div class="card-accent accent-casual"></div>
+        <div class="card-body">
+          <div class="card-left">
+            <div class="restaurant-name">Pietra</div>
+            <div class="restaurant-tagline">Southern Italy in the Caribbean</div>
+            <div class="cuisine-tag">🍕 Italian</div>
+            <div class="hours-block">
+              <div class="hours-item">
+                <div class="hours-service">Breakfast</div>
+                <div class="hours-time">7:30 AM – 10:30 AM</div>
+              </div>
+              <div class="hours-item">
+                <div class="hours-service">Lunch &amp; Pizza</div>
+                <div class="hours-time">12:30 PM – 4:00 PM</div>
+              </div>
+              <div class="hours-item">
+                <div class="hours-service">Italian Dinner</div>
+                <div class="hours-time">6:00 PM – 9:30 PM</div>
+              </div>
+              <div class="hours-item">
+                <div class="hours-service">Late Night</div>
+                <div class="hours-time">10:00 PM – 2:00 AM</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-right">
+            <div class="badge-row">
+              <span class="badge badge-no-res">No Reservation</span>
+              <span class="badge badge-dress-casual">Resort Casual</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STRAND -->
+    <div class="restaurant-card" data-tags="casual dinner">
+      <div class="card-top">
+        <div class="card-accent accent-casual"></div>
+        <div class="card-body">
+          <div class="card-left">
+            <div class="restaurant-name">Strand</div>
+            <div class="restaurant-tagline">Fresh flavors from the sea</div>
+            <div class="cuisine-tag">🦞 Seafood</div>
+            <div class="hours-block">
+              <div class="hours-item">
+                <div class="hours-service">Lunch</div>
+                <div class="hours-time">11:00 AM – 3:30 PM</div>
+              </div>
+              <div class="hours-item">
+                <div class="hours-service">Dinner</div>
+                <div class="hours-time">6:30 PM – 9:30 PM</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-right">
+            <div class="badge-row">
+              <span class="badge badge-no-res">No Reservation</span>
+              <span class="badge badge-dress-casual">Resort Casual</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOTEKI -->
+    <div class="restaurant-card" data-tags="casual">
+      <div class="card-top">
+        <div class="card-accent accent-casual"></div>
+        <div class="card-body">
+          <div class="card-left">
+            <div class="restaurant-name">Toteki</div>
+            <div class="restaurant-tagline">Curaçao local bits</div>
+            <div class="cuisine-tag">🌴 Caribbean</div>
+            <div class="hours-single">
+              <div class="hours-time">11:00 AM – 7:00 PM</div>
+            </div>
+          </div>
+          <div class="card-right">
+            <div class="badge-row">
+              <span class="badge badge-no-res">No Reservation</span>
+              <span class="badge badge-dress-casual">Resort Casual</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VINCENT -->
+    <div class="restaurant-card" data-tags="dinner evening reservation">
+      <div class="card-top">
+        <div class="card-accent accent-evening"></div>
+        <div class="card-body">
+          <div class="card-left">
+            <div class="restaurant-name">Vincent</div>
+            <div class="restaurant-tagline">European international fusion</div>
+            <div class="cuisine-tag">🍽️ International</div>
+            <div class="hours-single">
+              <div class="hours-time">5:30 PM – 9:30 PM</div>
+            </div>
+          </div>
+          <div class="card-right">
+            <div class="badge-row">
+              <span class="badge badge-res-req">Reservation Required</span>
+              <span class="badge badge-dress-evening">Resort Evening</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ZUKA -->
+    <div class="restaurant-card" data-tags="dinner casual">
+      <div class="card-top">
+        <div class="card-accent accent-casual"></div>
+        <div class="card-body">
+          <div class="card-left">
+            <div class="restaurant-name">Zuka</div>
+            <div class="restaurant-tagline">Soul, spice &amp; serious sabor</div>
+            <div class="cuisine-tag">🌶️ South American</div>
+            <div class="hours-single">
+              <div class="hours-time">6:00 PM – 9:30 PM</div>
+            </div>
+          </div>
+          <div class="card-right">
+            <div class="badge-row">
+              <span class="badge badge-no-res">No Reservation</span>
+              <span class="badge badge-dress-casual">Resort Casual</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end restaurant-grid -->
+
+  <!-- Dress Code -->
+  <div class="dress-card">
+    <div class="dress-header">
+      <h3>Dress Code Guide</h3>
+    </div>
+    <div class="dress-grid">
+      <div class="dress-item">
+        <div class="dress-label casual">Resort Casual</div>
+        <div class="dress-desc">Shorts or jeans, t-shirts or polo shirts. Swimwear must be covered. Shirts and footwear required.</div>
+      </div>
+      <div class="dress-item">
+        <div class="dress-label evening">Resort Evening</div>
+        <div class="dress-desc">Pants or jeans for men, long or short sleeve dress shirts (with or without collar). Dress shoes or sandals. No shorts, t-shirts, sleeveless shirts, sneakers, flip flops, slippers, hats or caps.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Cards -->
+  <div class="info-card" style="margin-top:16px;">
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="info-icon">📱</span>
+        <div>
+          <div class="info-title">Reservations</div>
+          <div class="info-desc">Open 2 weeks prior to arrival in the Sandals app. Required restaurants book up — reserve early.</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">🕐</span>
+        <div>
+          <div class="info-title">Hours</div>
+          <div class="info-desc">Subject to change. Always verify in the Sandals app before heading out for the evening.</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">🌿</span>
+        <div>
+          <div class="info-title">Dietary Restrictions</div>
+          <div class="info-desc">Tell your server at the start of your meal. Sandals kitchens accommodate most dietary needs with advance notice.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-brand">
+    <span class="footer-amp">&</span>
+    <div>
+      <div class="footer-name">BOOKED</div>
+      <div class="footer-rule"></div>
+      <div class="footer-name">BEYOND</div>
+    </div>
+  </div>
+  <span class="footer-note">Sandals Royal Curaçao &nbsp;&middot;&nbsp; Resort Dining Guide &nbsp;&middot;&nbsp; &copy; 2026 Booked &amp; Beyond LLC</span>
+</footer>
+
+<script>
+function filterCards(tag, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.restaurant-card').forEach(card => {
+    if (tag === 'all') {
+      card.classList.remove('hidden');
+    } else {
+      const tags = card.dataset.tags || '';
+      card.classList.toggle('hidden', !tags.includes(tag));
+    }
+  });
+}
+</script>
+</body>
+</html>
